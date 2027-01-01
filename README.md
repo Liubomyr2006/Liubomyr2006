@@ -1,6 +1,6 @@
 ![Liubomyr Yanchuk • @Liubomyr2006 • Cybersecurity, DevSecOps and Software Engineering • NRW, Germany](assets/banner.svg)
 
-![Public activity, commits, stars, contribution streak, languages and 3D contribution city](assets/activity.svg)
+![Public activity, commits, stars, contribution streak, languages and an animated topographic map of active days](assets/activity.svg)
 
 ![Languages, infrastructure, backend, tools and security](assets/stack.svg)
 

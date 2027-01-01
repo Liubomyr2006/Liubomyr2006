@@ -1,6 +1,7 @@
 import os
 import json
-from collections import Counter
+from collections import Counter, defaultdict
+from math import sin, cos, exp
 from datetime import datetime, timezone, timedelta
 from html import escape
 from pathlib import Path
@@ -71,9 +72,98 @@ def streaks(days):
     run += int(days[-1]>0)
     return run,max(best,run)
 
+def isolines(field, level):
+    """Trace a contour through a grid, joining crossings on shared cell edges."""
+    links = defaultdict(list)
+    for y, (upper, lower) in enumerate(zip(field, field[1:])):
+        for x in range(len(upper)-1):
+            a, b = upper[x], upper[x+1]
+            d, c = lower[x], lower[x+1]
+            if min(a,b,c,d) >= level or max(a,b,c,d) < level:
+                continue
+            hits = []
+            if (a >= level) != (b >= level):
+                hits.append((x+(level-a)/(b-a), y))
+            if (b >= level) != (c >= level):
+                hits.append((x+1, y+(level-b)/(c-b)))
+            if (d >= level) != (c >= level):
+                hits.append((x+(level-d)/(c-d), y+1))
+            if (a >= level) != (d >= level):
+                hits.append((x, y+(level-a)/(d-a)))
+            if len(hits) == 4 and ((a+b+c+d)/4 >= level) != (a >= level):
+                hits = hits[1:] + hits[:1]
+            for p,q in zip(hits[::2], hits[1::2]):
+                links[p].append(q)
+                links[q].append(p)
+
+    starts = [p for p in links if len(links[p]) == 1]
+    for start in starts + list(links):
+        if not links[start]:
+            continue
+        path = [start]
+        while links[path[-1]]:
+            p = path[-1]
+            q = links[p].pop()
+            links[q].remove(p)
+            path.append(q)
+        yield path
+
+
+def terrain(days, end):
+    active = [(end-timedelta(days=i), n) for i,n in enumerate(reversed(days)) if n][::-1]
+    svg = label(30,298,'02   /   ACTIVITY TERRAIN',17,red,700)
+    if not active:
+        return svg+label(30,413,'No contributions in the past year',17,grey)
+    peak_day, peak = max(active, key=lambda day:day[1])
+    summary = f'PEAK  {peak_day:%d %b}  /  {peak}'.upper()
+    svg += label(930-len(summary)*9.65,298,summary,16,grey)
+    svg += """<defs>
+<clipPath id="bounds"><rect width="900" height="216" rx="8"/></clipPath>
+<pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse">
+<path d="M0 36V0H36" fill="none" stroke="#27232d" stroke-width="1"/></pattern>
+<style>
+@keyframes tide {
+  0%, 40%, 100% {stroke:#ed3049;stroke-opacity:.56}
+  18% {stroke:#ff99a0;stroke-opacity:1}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .contour {animation:tide 6s ease-in-out infinite}
+}
+</style></defs>
+<g transform="translate(30 319)" clip-path="url(#bounds)">
+<rect width="900" height="216" fill="#0c0d12"/>
+<rect width="900" height="216" fill="url(#grid)"/>"""
+    # Horizontal distance counts active days. Monday is the top row.
+    hills = []
+    for i,(day,n) in enumerate(active):
+        x = 450 if len(active)==1 else 42+816*i/(len(active)-1)
+        hills.append((x,36+24*day.weekday(),n/peak))
+    field = []
+    for y in range(0,217,4):
+        row = []
+        for x in range(0,901,4):
+            u = x + 7*sin(y/28+x/57) + 4*sin(x/19-y/36)
+            v = y + 8*sin(x/39+y/43) + 3*cos(x/15+y/31)
+            row.append(sum(h*exp(-((u-cx)**2+(v-cy)**2)/3450)
+                           for cx,cy,h in hills))
+        field.append(row)
+    lowest, highest = min(map(min,field)), max(map(max,field))
+    for k in range(1,33):
+        level = lowest + (highest-lowest)*(k/33)**1.45
+        paths = []
+        for line in isolines(field,level):
+            paths.append('M'+' '.join(f'{4*x:.1f},{4*y:.1f}' for x,y in line))
+        width = 1.45 if k%5==0 else .9
+        svg += (f'<path class="contour" fill="none" stroke="#fb4055" stroke-opacity=".8" '
+                f'stroke-width="{width}" stroke-linejoin="round" style="animation-delay:{k*.14-6:.2f}s" '
+                f'd="{"".join(paths)}"/>')
+    svg += '</g>'
+    return svg
+
+
 def render(days, commits, stars, langs, date):
     langs = Counter({k:v for k,v in langs.items() if k.casefold() != "rust" and v > 0})
-    svg = panel(600)+label(30,39,'01   /   GITHUB ACTIVITY',17,red,700)+label(635,39,f'365 DAYS   /   {date} UTC',16,grey)
+    svg = panel(630)+label(30,39,'01   /   GITHUB ACTIVITY',17,red,700)+label(635,39,f'365 DAYS   /   {date} UTC',16,grey)
     current,best = streaks(days)
     for i,(name,value) in enumerate(zip(['Contributions','Commits','Stars','Streak','Best streak'],[sum(days),commits,stars,current,best])):
         x = 30+i*183
@@ -84,19 +174,12 @@ def render(days, commits, stars, langs, date):
     for i in range(5):
         day = date-timedelta(days=357-round(i*357/4))
         svg += label(30+225*i-14*i,248,day.strftime('%d %b'),15,grey)
-    svg += label(30,298,'02   /   CONTRIBUTION CITY',17,red,700)+label(737,298,'1 BLOCK = 1 DAY',16,grey)
-    peak = max(1,max(days))
-    for i,n in enumerate(days):
-        week,row = divmod(i+6,7)
-        x,y = 119+15.2*week-13*row, 429+0.69*week+6*row
-        h = round(2+104*(n/peak)**.65, 1)
-        colors = ('#c42d42','#72172c','#ff6572') if n else ('#30323d','#21232d','#414452')
-        svg += f'<g transform="translate({x:.1f} {y:.1f})"><path fill="{colors[0]}" d="M-12 5l14 .7v-{h}l-14 -.7Z"/><path fill="{colors[1]}" d="M2 5.7l12 -5v-{h}l-12 5Z"/><path fill="{colors[2]}" d="M0 -{h}l14 .7 -12 5 -14 -.7Z"/></g>'
-    svg += label(30,539,'03   /   TOP LANGUAGES BY CODE SIZE',16,red,700)
+    svg += terrain(days, date)
+    svg += label(30,569,'03   /   TOP LANGUAGES BY CODE SIZE',16,red,700)
     if not langs:
-        svg += label(30,576,'No language data yet',17,grey)
+        svg += label(30,606,'No language data yet',17,grey)
     for i,(name,n) in enumerate(langs.most_common(4)):
-        svg += label(30+227*i,576,f'{name[:12]} {100*n/sum(langs.values()):.1f}%',17)
+        svg += label(30+227*i,606,f'{name[:12]} {100*n/sum(langs.values()):.1f}%',17)
     return svg+'</svg>'
 
 if __name__ == '__main__':
