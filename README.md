@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://liubomyr2006.github.io/portfolio/"><img src="assets/portfolio.svg" width="54%" alt="Portfolio • Projects and CV"></a>
-  <a href="https://liubomyr2006.github.io/LinkLB/"><img src="assets/linklb.svg" width="44%" alt="LinkLB • Personal photo archive"></a>
+  <a href="https://liubomyr2006.github.io/LinkLB/"><img src="assets/linklb.svg" width="44%" alt="LinkLB"></a>
 </p>
 
 [![Cybersecurity student at Lutsk National Technical University, Faculty of Computer and Information Technologies](assets/education.svg)](https://lntu.edu.ua/uk)
