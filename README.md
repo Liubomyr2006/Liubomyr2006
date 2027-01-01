@@ -6,4 +6,3 @@
 
 [NetGuard](https://github.com/Liubomyr2006/NetGuard) · [Link Graph](https://github.com/Liubomyr2006/Link-Graph) 
 
-[![HliboDar on Last.fm • Now playing and recent tracks](https://lastfm-recently-played.jeffreyca.workers.dev/svg?user=HliboDar&count=2&width=960&bg_color=101116&accent_color=ff4558&logo_color=ff4558&avatar=0&radius=14)](https://www.last.fm/user/HliboDar)
