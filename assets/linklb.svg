@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="106" viewBox="0 0 440 106">
+  <title>LinkLB • Photo archive</title>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".35">
+      <stop stop-color="#2a141c"/><stop offset="1" stop-color="#161115"/>
+    </linearGradient>
+  </defs>
+  <rect x=".75" y=".75" width="438.5" height="104.5" rx="14" fill="url(#bg)" stroke="#62303b" stroke-width="1.5"/>
+  <g transform="translate(20 31) scale(2)" shape-rendering="crispEdges">
+    <path fill="#c93242" d="M1 10h4V7h4V4h5V1h4v3h5v3h4v3h4v3h-5v4h-6v2h-9v-2H5v-4H1z"/>
+<path fill="#ece3ce" d="M4 11h3V9h4V6h10v3h4v2h3v2h-5v2H9v-2H4z"/>
+<circle cx="16" cy="11" r="6" fill="#790317"/><circle cx="16" cy="11" r="4"/><path fill="white" d="M16 8h2v2h-2z"/>
+  </g>
+  <g font-family="DejaVu Sans,Arial,sans-serif">
+    <text x="102" y="49" font-size="29" font-weight="700" fill="#fff7f2">LinkLB</text>
+    <text x="103" y="78" font-size="19" fill="#ddaab1">Photo archive</text>
+  </g>
+  <path d="M382 65l24-24m-21 0h21v21" stroke="#ff6071" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
