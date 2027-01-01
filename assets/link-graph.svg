@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 960 182" width="960" height="182" font-family="DejaVu Sans Mono,monospace">
+        <title>Link Graph • Source v0.4.1 / Release v0.3.0 • 0 stars • 13 downloads</title>
+        <rect width="960" height="182" rx="14" fill="#101116"/>
+        <path d="M170 28V154" stroke="#30313c"/>
+        <path d="M905 50l20 -20m-17 0h17v17" stroke="#ff4558" stroke-width="2.5" fill="none"/><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" x="29" y="35" width="112" height="112"><rect width="40" height="40" rx="12" fill="#6659ef" /><path d="M11 12L27 19L13 29Z" fill="none" stroke="#fff" stroke-width="2.4" /><g fill="#fff"><circle cx="11" cy="12" r="4.3" /><circle cx="27" cy="19" r="5" /><circle cx="13" cy="29" r="3.6" /></g></svg><text x="200" y="58" fill="#f4f4f7" font-size="32" font-weight="700">Link Graph</text><text x="876" y="54" text-anchor="end" font-size="17" fill="#a398ff">Source v0.4.1 / Release v0.3.0</text><text x="200" y="96" fill="#d1d2dc" font-size="19" font-weight="400">Map connections between people, events and documents.</text><circle cx="207" cy="139" r="6" fill="#a398ff"/>
+        <g fill="none" stroke="#aaadba" stroke-width="1.8" stroke-linejoin="round">
+        <path transform="translate(408 128)" d="m11 1 3.2 6.6 7.3 1-5.3 5.2 1.3 7.2-6.5-3.4L4.5 21l1.3-7.2L.5 8.6l7.3-1Z"/>
+        <path transform="translate(613 128)" d="M11 1v14m-6-6 6 6 6-6M2 15v5h18v-5"/></g><text x="225" y="145" fill="#f4f4f7" font-size="18" font-weight="400">Python</text><text x="442" y="145" fill="#f4f4f7" font-size="18" font-weight="400">0 stars</text><text x="648" y="145" fill="#f4f4f7" font-size="18" font-weight="400">13 downloads</text></svg>
